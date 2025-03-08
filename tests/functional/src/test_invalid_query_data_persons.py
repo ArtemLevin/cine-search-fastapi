@@ -53,7 +53,7 @@ async def test_search_person_by_name(es_client, load_bulk_data_to_persons_es, qu
             logger.info("Тест успешно завершен.")
         
         else:
-            assert status in (500, 420, 422, 400), f"Ожидался статус (500, 420, 400), получен: {status}"
+            assert status in (500, 420, 422, 400), f"Ожидался статус (500, 420, 422, 400), получен: {status}"
             logger.info("Тест успешно завершен.")
 
     except Exception as e:

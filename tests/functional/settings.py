@@ -27,7 +27,7 @@ class TestSettings(BaseSettings):
     redis_host: str = Field(default=REDIS_HOST, json_schema_extra={'env': 'REDIS_HOST'})
     service_url: str = Field(default=SERVICE_URL, json_schema_extra={'env': 'SERVICE_URL'})
 
-    SKIP: str = "true"
+    SKIP: str = "false"
 
 
 test_settings = TestSettings()

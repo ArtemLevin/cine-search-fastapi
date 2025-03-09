@@ -17,8 +17,8 @@ services:
     image: redis:6.2
     expose:
       - "6379"
-    ports:
-      - "6379:6379"
+#    ports:
+#      - "6379:6379"
     env_file:
       - ./.env
     healthcheck:
@@ -39,8 +39,8 @@ services:
       driver: "none"
     expose:
       - "9200"
-    ports:
-      - "9200:9200"
+#    ports:
+#      - "9200:9200"
     env_file:
       - ./.env
     healthcheck:

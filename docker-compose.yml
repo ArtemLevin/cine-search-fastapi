@@ -17,6 +17,8 @@ services:
     image: redis:6.2
     expose:
       - "6379"
+    ports:
+      - "6379:6379"
     env_file:
       - ./.env
     healthcheck:
@@ -29,12 +31,16 @@ services:
   elasticsearch:
     image: elasticsearch:8.6.2
     environment:
-      - ES_LOG_LEVEL=ERROR
       - discovery.type=single-node
       - xpack.security.enabled=false
       - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - ES_LOG_LEVEL=error
+    logging:
+      driver: "none"
     expose:
       - "9200"
+    ports:
+      - "9200:9200"
     env_file:
       - ./.env
     healthcheck:

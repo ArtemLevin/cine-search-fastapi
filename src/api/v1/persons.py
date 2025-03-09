@@ -64,3 +64,33 @@ async def search_persons_by_full_name(
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Ошибка при поиске фильмов: {str(e)}")
+
+@router.get("/persons_films_uuids/", response_model=dict[int, str])
+async def search_persons_films(
+        search: str = Query(..., description="Поисковый запрос (имя персоны)"),
+        page_size: int = Query(10, description="Количество результатов на странице"),
+        page_number: int = Query(1, description="Номер страницы"),
+        person_service: PersonService = Depends(get_person_service)
+):
+    """
+    Поиск фильмов по названию.
+
+    :param search:
+    :param person_service:
+    :param query: Строка для поиска (название фильма).
+    :param page_size: Количество результатов на странице.
+    :param page_number: Номер страницы.
+    :return: Список фильмов, соответствующих запросу.
+    """
+    try:
+        # Выполняем поиск фильмов по названию
+        films = await person_service.search_persons_films_uuids(search, page_size, page_number)
+
+        # Если ничего не найдено, возвращаем 404
+        if not films:
+            raise HTTPException(status_code=404, detail="Фильмы не найдены")
+
+        return films
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Ошибка при поиске фильмов: {str(e)}")

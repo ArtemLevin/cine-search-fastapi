@@ -4,6 +4,7 @@ from uuid import UUID
 
 from src.models.models import FilmRole, Person
 from src.services.base_service import BaseService
+from src.utils.decorators import redis_cache
 
 logger = logging.getLogger(__name__)
 
@@ -113,7 +114,7 @@ class PersonService(BaseService):
             logger.error(f"Ошибка при поиске персоны с ID {person_id}: {e}")
             raise
 
-
+    @redis_cache(key_prefix="persons")
     async def search_persons_by_full_name(self, query: str, page_size: int = 10, page_number: int = 1) -> List[Person]:
         """
         Поиск фильмов по названию.
@@ -149,6 +150,48 @@ class PersonService(BaseService):
 
             logger.info(f"Найдено {len(persons)} фильмов по запросу '{query}'.")
             return persons
+
+        except Exception as e:
+            logger.error(f"Ошибка при поиске фильмов по запросу '{query}': {e}")
+            raise
+
+    # @redis_cache(key_prefix="persons")
+    async def search_persons_films_uuids(self, query: str, page_size: int = 10, page_number: int = 1) -> dict[int, str]:
+        """
+        Поиск uuid фильмов, в которых участвовала персона.
+
+        :param query: Строка для поиска (имя персоны).
+        :param page_size: Количество результатов на странице.
+        :param page_number: Номер страницы.
+        :return: Список строк, представляющих uuid фильма.
+        """
+        try:
+            # Формируем запрос для поиска по полному имени персоны
+            search_query = {
+                "from": (page_number - 1) * page_size,  # Пагинация: начало выборки
+                "size": page_size,                     # Пагинация: размер страницы
+                "query": {
+                    "match": {
+                        "full_name": query                 # Ищем по полю "full_name"
+                    }
+                }
+            }
+
+            logger.info(f"Выполняем поиск фильмов по запросу: {query}")
+
+            # Выполняем запрос к Elasticsearch
+            response = await self.elastic_service.search(index="persons", body=search_query)
+
+            # Собираем список UUID всех фильмов из ответа
+            films_list = []
+            for hit in response.get("hits", {}).get("hits", []):
+                films = hit["_source"].get("films", [])
+                films_list.extend([film["uuid"] for film in films])
+
+            films_uuids = {index: uuid for index, uuid in enumerate(films_list, start=1)}
+
+            logger.info(f"Найдено {len(films_uuids)} фильмов по запросу '{query}'.")
+            return films_uuids
 
         except Exception as e:
             logger.error(f"Ошибка при поиске фильмов по запросу '{query}': {e}")

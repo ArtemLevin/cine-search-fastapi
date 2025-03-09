@@ -16,19 +16,23 @@ def model_to_dict(model: Any) -> dict:
     :param model: Объект модели.
     :return: Словарь, готовый для сериализации в JSON.
     """
+    # Если передан уже примитивный тип, возвращаем его напрямую
+    if isinstance(model, (str, int, float, bool)) or model is None:
+        return model
+
     # Если объект имеет метод "to_dict", используем его
     if hasattr(model, "to_dict") and callable(getattr(model, "to_dict")):
         data = model.to_dict()
-    # Если это экземпляр Pydantic BaseModel, можно использовать метод dict()
+    # Если это экземпляр Pydantic BaseModel, используем метод dict()
     elif hasattr(model, "dict") and callable(getattr(model, "dict")):
         data = model.dict()
-    # Если объект не поддерживает ни один из методов, пробуем взять его __dict__
+    # Если объект имеет __dict__
     elif hasattr(model, "__dict__"):
         data = model.__dict__
     else:
         raise TypeError(f"Объект типа {model.__class__.__name__} не может быть преобразован в словарь.")
 
-    # Рекурсивно обрабатываем вложенные объекты
+    # Рекурсивное преобразование вложенных объектов
     def serialize_value(value: Any) -> Any:
         if isinstance(value, (str, int, float, bool)) or value is None:
             return value
@@ -51,6 +55,6 @@ def model_to_dict(model: Any) -> dict:
     return serialize_value(data)
 
 
-# Опционально можно добавить функцию, которая сразу выдаст JSON-строку:
+# Опционально: функция, возвращающая JSON-строку
 def model_to_json(model: Any) -> str:
     return json.dumps(model_to_dict(model))

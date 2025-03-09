@@ -14,3 +14,4 @@ https://github.com/ArtemLevin/Async_API_sprint_1.git
 - ELASTIC_IP = 'localhost'
 
 Пишу проект фактически один, поэтому покрыть тестами **/genres** не хватило времени.
+.env оставил для облегчения тестирования.

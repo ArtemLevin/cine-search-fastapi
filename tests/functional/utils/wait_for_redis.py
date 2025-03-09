@@ -2,8 +2,10 @@ import time
 
 import redis
 
+from tests.functional.settings import test_settings
+
 if __name__ == '__main__':
-    redis_client = redis.Redis(host='redis', port=6379, db=0)
+    redis_client = redis.Redis(host=f'{test_settings.REDIS_IP}', port=6379, db=0)
 
     while True:
         try:

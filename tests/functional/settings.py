@@ -12,9 +12,12 @@ logger = logging.getLogger(__name__)
 APP_IP = 'app'
 
 class TestSettings(BaseSettings):
+
+    ELASTIC_IP: str = 'elasticsearch'
+    REDIS_IP: str = 'redis'
     # Константы для переменных окружения
-    ELASTIC_HOST: str = "http://elasticsearch:9200"
-    REDIS_HOST: str = "http://redis:6379"
+    ELASTIC_HOST: str = f"http://{ELASTIC_IP}:9200"
+    REDIS_HOST: str = f"http://{REDIS_IP}:6379"
     SERVICE_URL: str = f"http://{APP_IP}:8000"
 
     # Поля настроек

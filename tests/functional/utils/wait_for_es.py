@@ -3,8 +3,10 @@ import time
 from elasticsearch import Elasticsearch
 from elasticsearch.exceptions import ConnectionError
 
+from tests.functional.settings import test_settings
+
 if __name__ == '__main__':
-    es_client = Elasticsearch(hosts=['http://elasticsearch:9200'], verify_certs=False)
+    es_client = Elasticsearch(hosts=[f'http://{test_settings.ELASTIC_IP}:9200'], verify_certs=False)
 
     while True:
         try:

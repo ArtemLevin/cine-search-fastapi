@@ -15,17 +15,17 @@ logger = logging.getLogger(__name__)
 @pytest.mark.asyncio
 @pytest.mark.parametrize("query_data", [
     # Параметры, которые должны работать
-    ({"search": "John Doe", "page_size": 5, "page_number": 1}),
+    {"search": "John Doe", "page_size": 5, "page_number": 1},
 
     # Граничные случаи
-    ({"search": "", "page_size": 5, "page_number": 1}),  # Пустой поисковый запрос
-    ({"search": "A" * 256, "page_size": 5, "page_number": 1}),  # Слишком длинный поисковый запрос
-    ({"search": "John Doe", "page_size": -1, "page_number": 1}),  # Неверное значение page_size
-    ({"search": "John Doe", "page_size": 5, "page_number": 0}),  # Неверное значение page_number
-    ({"search": "John Doe", "page_size": "five", "page_number": 1}),  # Неверный тип данных для page_size
-    ({"search": "John Doe", "page_size": 5, "page_number": "one"}),  # Неверный тип данных для page_number
-    ({"search": "John Doe", "page_size": 5}),  # Отсутствует обязательный параметр page_number
-    ({"search": "John Doe", "page_number": 1}),  # Отсутствует обязательный параметр page_size
+    {"search": "", "page_size": 5, "page_number": 1},  # Пустой поисковый запрос
+    {"search": "A" * 256, "page_size": 5, "page_number": 1},  # Слишком длинный поисковый запрос
+    {"search": "John Doe", "page_size": -1, "page_number": 1},  # Неверное значение page_size
+    {"search": "John Doe", "page_size": 5, "page_number": 0},  # Неверное значение page_number
+    {"search": "John Doe", "page_size": "five", "page_number": 1},  # Неверный тип данных для page_size
+    {"search": "John Doe", "page_size": 5, "page_number": "one"},  # Неверный тип данных для page_number
+    {"search": "John Doe", "page_size": 5},  # Отсутствует обязательный параметр page_number
+    {"search": "John Doe", "page_number": 1}  # Отсутствует обязательный параметр page_size
 ])
 async def test_search_person_by_name(es_client, load_bulk_data_to_persons_es, query_data):
     """
@@ -36,7 +36,7 @@ async def test_search_person_by_name(es_client, load_bulk_data_to_persons_es, qu
     try:
         # Массовая загрузка данных в индекс Elasticsearch
         logger.info("Массовая загрузка данных в Elasticsearch")
-        es_data = await load_bulk_data_to_persons_es
+        es_data = load_bulk_data_to_persons_es
         logger.info(f"Успешно загружено {len(es_data)} персон в индекс {test_settings.es_persons_index_mapping}.")
 
         # Создаем HTTP-сессию для запроса к API
@@ -47,7 +47,7 @@ async def test_search_person_by_name(es_client, load_bulk_data_to_persons_es, qu
 
         # Логирование и проверка результата
         if status == 200:
-            body = response.json()
+            body = await response.json()
             logger.info(f"Получен ответ от API. Статус: {status}, тело ответа: {body}")
             assert status == 200, f"Ожидался статус 200, получен: {status}"
             logger.info("Тест успешно завершен.")

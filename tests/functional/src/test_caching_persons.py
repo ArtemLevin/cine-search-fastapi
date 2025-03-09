@@ -23,7 +23,7 @@ async def test_search_with_cache(load_bulk_data_to_persons_es):
     query_data = {"search": "John Doe", "page_size": 5, "page_number": 1}
 
     logger.info("Массовая загрузка данных в Elasticsearch")
-    es_data = await load_bulk_data_to_persons_es
+    es_data = load_bulk_data_to_persons_es
     logger.info(f"Успешно загружено {len(es_data)} фильмов в индекс {test_settings.es_persons_index_mapping}.")
 
     # Создаем HTTP-сессию

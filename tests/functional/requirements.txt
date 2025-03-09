@@ -14,7 +14,6 @@ iniconfig
 jinja2>=2.11.2
 more-itertools~=10.6.0
 multidict==4.5
-orjson==3.8.12
 packaging
 pluggy==0.12
 py>=1.8.2

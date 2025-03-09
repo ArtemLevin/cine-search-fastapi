@@ -26,7 +26,7 @@ async def test_no_search_parameter(es_client, load_bulk_data_to_es, query_data):
     try:
         # Массовая загрузка данных
         logger.info("Массовая загрузка данных в Elasticsearch")
-        es_data = await load_bulk_data_to_es
+        es_data = load_bulk_data_to_es
         logger.info(f"Успешно загружено {len(es_data)} фильмов в индекс {test_settings.es_index}.")
 
         # Создаем HTTP-сессию

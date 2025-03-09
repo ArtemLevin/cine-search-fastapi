@@ -37,7 +37,7 @@ async def es_client():
     finally:
         await client.close()
 
-@pytest.fixture
+@pytest_asyncio.fixture
 def generate_film_data():
     """
     Фикстура для генерации данных фильма.
@@ -83,7 +83,7 @@ def generate_film_data():
 import pytest
 from elasticsearch.helpers import async_bulk
 
-@pytest.fixture
+@pytest_asyncio.fixture
 async def load_bulk_data_to_es(es_client, generate_film_data):
     """
     Асинхронная фикстура для массовой загрузки данных фильмов в Elasticsearch.
@@ -126,7 +126,7 @@ async def load_bulk_data_to_es(es_client, generate_film_data):
 
     return es_data
 
-@pytest.fixture
+@pytest_asyncio.fixture
 async def fetch_api_response():
     """
     Фикстура для выполнения GET-запросов к API.
@@ -148,7 +148,7 @@ async def fetch_api_response():
     return _fetch
 
 
-@pytest.fixture
+@pytest_asyncio.fixture
 def generate_person_data():
     """
     Фикстура для генерации данных персоны.
@@ -184,7 +184,7 @@ def generate_person_data():
 
     return _generate_person_data
 
-@pytest.fixture
+@pytest_asyncio.fixture
 async def load_bulk_data_to_persons_es(es_client, generate_person_data):
     """
     Асинхронная фикстура для массовой загрузки данных фильмов в Elasticsearch.

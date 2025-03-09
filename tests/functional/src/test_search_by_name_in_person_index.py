@@ -21,7 +21,7 @@ async def test_search_person_by_name(es_client, load_bulk_data_to_persons_es, qu
     try:
         # Массовая загрузка данных в индекс Elasticsearch
         logger.info("Массовая загрузка данных в Elasticsearch")
-        es_data = await load_bulk_data_to_persons_es
+        es_data = load_bulk_data_to_persons_es
         logger.info(f"Успешно загружено {len(es_data)} персон в индекс {test_settings.es_persons_index_mapping}.")
 
         # Создаем HTTP-сессию для запроса к API
